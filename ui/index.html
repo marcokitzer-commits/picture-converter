@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>Excel Image Exporter</title>
+<link rel="stylesheet" href="/tokens.css" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <h1>Excel Image Exporter</h1>
+    <p class="subtitle">Artikelbilder aus dem Excel-Rangeplan als JPEG exportieren</p>
+  </header>
+
+  <section class="card">
+    <div class="field">
+      <label>1. Excel-Datei</label>
+      <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Excel-Datei auswählen oder hineinziehen">
+        <input id="xlsxFileInput" type="file" accept=".xlsx" hidden />
+        <div id="dropZoneIdle" class="dropzone__idle">
+          <span class="dropzone__title">Excel-Datei hierher ziehen</span>
+          <span class="dropzone__hint">oder klicken, um eine .xlsx-Datei auszuwählen</span>
+        </div>
+        <div id="dropZoneFile" class="dropzone__file hidden">
+          <span id="xlsxFileName" class="chip chip--neutral"></span>
+          <button id="clearFileBtn" type="button" class="btn-link">Andere Datei wählen</button>
+        </div>
+      </div>
+      <p id="xlsxStatus" class="field-status"></p>
+    </div>
+
+    <div class="field">
+      <label>2. Zielordner</label>
+      <div class="row">
+        <input id="outputDir" type="text" placeholder="Pfad einfügen oder über 'Durchsuchen' wählen" />
+        <button id="pickFolderBtn" class="btn">Durchsuchen…</button>
+      </div>
+      <p id="folderStatus" class="field-status"></p>
+    </div>
+
+    <div class="row actions">
+      <button id="exportBtn" class="btn btn-primary" disabled>3. Export starten</button>
+    </div>
+  </section>
+
+  <section id="progressCard" class="card hidden">
+    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+    <p id="progressText">Export läuft…</p>
+  </section>
+
+  <section id="resultCard" class="card hidden">
+    <h2 id="resultTitle"></h2>
+    <div class="stats">
+      <div class="stat"><span id="statTotal">0</span><label>Artikel erkannt</label></div>
+      <div class="stat stat--success"><span id="statSuccess">0</span><label>erfolgreich exportiert</label></div>
+      <div class="stat stat--error"><span id="statError">0</span><label>übersprungen / fehlerhaft</label></div>
+    </div>
+    <div class="row actions">
+      <button id="openReportBtn" class="btn">Exportbericht öffnen</button>
+      <button id="openFolderBtn" class="btn">Zielordner öffnen</button>
+    </div>
+  </section>
+
+  <section id="errorCard" class="card error-card hidden">
+    <p id="errorText"></p>
+  </section>
+
+  <footer class="app-footer">Excel Image Exporter · läuft vollständig lokal, keine Cloud-Verbindung</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

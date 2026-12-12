@@ -1,0 +1,25 @@
+{
+  "name": "excel-image-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lokales Tool: extrahiert Artikelbilder aus Excel-Tabellen und exportiert sie als benannte JPEGs.",
+  "main": "src/server/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server/main.js",
+    "test": "node --test tests/*.test.js",
+    "build:win": "node build/build-win.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "fast-xml-parser": "^5.11.2",
+    "jimp": "^1.6.1"
+  },
+  "overrides": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

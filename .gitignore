@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/.tmp/
+*.log
+logs/
+src/server/embedded-assets.generated.js
+/_test bilder.xlsx
+.env
+.env.*
+!.env.example

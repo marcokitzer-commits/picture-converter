@@ -1,0 +1,237 @@
+/*
+  Excel Image Exporter – Oberflächen-Stylesheet.
+  Nutzt die neutralen Design-Tokens aus ./tokens.css (Farben, Typografie,
+  Abstände/Radien).
+*/
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--app-color-light-grey);
+  color: var(--app-text-primary);
+  font-family: var(--app-font-family);
+  line-height: var(--app-line-height-base);
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--app-space-7) var(--app-space-5) var(--app-space-8);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: var(--app-text-size-app);
+  font-weight: var(--app-font-weight-semibold);
+  color: var(--app-text-primary);
+}
+
+.subtitle {
+  color: var(--app-text-secondary);
+  font-size: var(--app-text-size-body);
+  margin-top: 4px;
+}
+
+.card {
+  background: var(--app-color-white);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  padding: var(--app-space-5);
+  margin-top: var(--app-space-5);
+  box-shadow: var(--app-shadow-1);
+}
+
+.field { margin-bottom: var(--app-space-5); }
+
+.field label {
+  display: block;
+  font-weight: var(--app-font-weight-bold);
+  font-size: var(--app-text-size-label);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: var(--app-space-2);
+  color: var(--app-text-secondary);
+}
+
+.field-status {
+  margin: var(--app-space-2) 0 0;
+  font-size: var(--app-text-size-meta);
+  color: var(--app-text-secondary);
+  min-height: 1.3em;
+}
+.field-status--ok { color: var(--app-color-success); }
+.field-status--error { color: var(--app-color-error); }
+
+.row {
+  display: flex;
+  gap: var(--app-space-2);
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px var(--app-space-3);
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius-sm);
+  font: inherit;
+  font-size: var(--app-text-size-body);
+  background: var(--app-color-white);
+  color: var(--app-text-primary);
+}
+input[type="text"]:focus-visible {
+  outline: 2px solid var(--app-color-accent);
+  outline-offset: 1px;
+}
+
+/* ---- dropzone (Excel-Datei: Klick oder Drag & Drop) -------------------- */
+.dropzone {
+  border: 1.5px dashed var(--app-border-strong);
+  border-radius: var(--app-radius-md);
+  padding: var(--app-space-5);
+  text-align: center;
+  cursor: pointer;
+  background: var(--app-color-cream);
+  transition: border-color .15s ease, background .15s ease;
+}
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: var(--app-color-accent);
+  outline: none;
+}
+.dropzone--active {
+  border-color: var(--app-color-accent);
+  background: var(--app-tint-accent);
+}
+.dropzone__title {
+  display: block;
+  font-weight: var(--app-font-weight-semibold);
+  font-size: var(--app-text-size-body);
+}
+.dropzone__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--app-text-size-meta);
+  color: var(--app-text-secondary);
+}
+.dropzone__file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--app-space-3);
+  flex-wrap: wrap;
+}
+
+/* ---- chips --------------------------------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--app-text-size-label);
+  font-weight: var(--app-font-weight-bold);
+  letter-spacing: 0.4px;
+  padding: 4px 10px;
+  border-radius: var(--app-radius-pill);
+  border: 1px solid var(--app-line-2);
+}
+.chip--neutral { background: var(--app-color-white); color: var(--app-text-primary); }
+
+.btn-link {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--app-color-accent);
+  font: inherit;
+  font-size: var(--app-text-size-meta);
+  font-weight: var(--app-font-weight-semibold);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* ---- buttons --------------------------------------------------------- */
+.btn {
+  appearance: none;
+  padding: 10px var(--app-space-4);
+  border-radius: var(--app-radius-pill);
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-color-white);
+  color: var(--app-text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--app-font-weight-semibold);
+  font-size: var(--app-text-size-body);
+  white-space: nowrap;
+  transition: border-color .15s ease, color .15s ease, opacity .15s ease;
+}
+.btn:hover { border-color: var(--app-color-accent); color: var(--app-color-accent); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--app-color-accent);
+  color: var(--app-text-on-accent);
+  border: 0;
+}
+.btn-primary:hover { background: var(--app-color-accent); color: var(--app-text-on-accent); opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.5; }
+
+.actions { margin-top: var(--app-space-2); }
+
+.hidden { display: none; }
+
+/* ---- progress ---------------------------------------------------------- */
+.progress-bar {
+  height: 10px;
+  background: var(--app-color-light-grey);
+  border-radius: var(--app-radius-pill);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--app-color-accent);
+  transition: width 0.2s ease;
+}
+#progressText {
+  margin: var(--app-space-3) 0 0;
+  color: var(--app-text-secondary);
+  font-size: var(--app-text-size-body);
+}
+
+/* ---- result ------------------------------------------------------------ */
+#resultTitle { margin: 0 0 var(--app-space-3); font-size: var(--app-text-size-card); font-weight: var(--app-font-weight-bold); }
+.result--success #resultTitle { color: var(--app-color-success); }
+.result--partial #resultTitle { color: var(--app-color-warning); }
+.result--failed #resultTitle { color: var(--app-color-error); }
+
+.stats { display: flex; gap: var(--app-space-4); margin: var(--app-space-4) 0; }
+.stat {
+  flex: 1;
+  text-align: center;
+  padding: var(--app-space-4);
+  border-radius: var(--app-radius-md);
+  background: var(--app-color-light-grey);
+}
+.stat span {
+  display: block;
+  font-size: var(--app-text-size-kpi-xl);
+  font-weight: var(--app-font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+.stat label {
+  font-size: var(--app-text-size-label);
+  color: var(--app-text-secondary);
+}
+.stat--success span { color: var(--app-color-success); }
+.stat--error span { color: var(--app-color-error); }
+
+.error-card {
+  border-color: rgba(135, 63, 80, 0.4);
+  background: var(--app-tint-error);
+  color: var(--app-color-error);
+}
+
+.app-footer {
+  margin-top: var(--app-space-7);
+  text-align: center;
+  font-size: var(--app-text-size-meta);
+  color: var(--app-text-faint);
+}

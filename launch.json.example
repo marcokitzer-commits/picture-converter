@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "excel-image-exporter",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/server/main.js"],
+      "port": 51837,
+      "env": { "APP_NO_AUTO_OPEN": "1" }
+    }
+  ]
+}
